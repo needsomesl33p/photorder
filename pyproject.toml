@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "iphone-photorder"
+version = "0.1.0"
+description = "A Python script to organize iPhone photos by date and GPS location"
+authors = [{name = "Photo Organizer", email = "photo@example.com"}]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "pillow-heif",
+    "pyexiftool",
+    "geopy",
+    "click",
+]
+
+[project.scripts]
+photorder = "photorder.main:cli"
+
+[tool.hatch.build.targets.wheel]
+packages = ["photorder"]
+
+[tool.ruff]
+line-length = 88
+lint.select = ["E", "F", "W", "I", "N", "UP"]
+lint.ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
