@@ -149,14 +149,14 @@ class FileOrganizer:
                 target_file = target_folder / f"{stem}_{counter}{suffix}"
                 counter += 1
 
-            # Copy file
+            # Move file
             if self.dry_run:
-                print(f"Would copy: {source_path.name}")
+                print(f"Would move: {source_path.name}")
                 print(f"  To: {relative_path}/{target_file.name}")
                 return True
             else:
-                shutil.copy2(source_path, target_file)
-                print(f"Copied: {source_path.name}")
+                shutil.move(str(source_path), target_file)
+                print(f"Moved: {source_path.name}")
                 print(f"  To: {relative_path}/{target_file.name}")
                 return True
 
